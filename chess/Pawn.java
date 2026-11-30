@@ -47,20 +47,28 @@ public class Pawn extends Figure{
         // White moves UP (+1 row, or +2 rows from starting row 2)
         if (color == ChessColor.WHITE) {
             if (row == this.row + 1) {
+                this.column = column;
+                this.row = row;
                 return true;
             }
             // Optional: standard chess allows 2 squares forward from row 2
             if (this.row == 2 && row == this.row + 2) {
+                this.column = column;
+                this.row = row;
                 return true;
             }
         }
         // Black moves DOWN (-1 row, or -2 rows from starting row 7)
         else if (color == ChessColor.BLACK) {
             if (row == this.row - 1) {
+                this.column = column;
+                this.row = row;
                 return true;
             }
             // Optional: standard chess allows 2 squares forward from row 7
             if (this.row == 7 && row == this.row - 2) {
+                this.column = column;
+                this.row = row;
                 return true;
             }
         }

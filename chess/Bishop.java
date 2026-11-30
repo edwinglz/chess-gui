@@ -4,7 +4,7 @@ package chess;
  * @version 4.0
  * @since 10-19-26
 */
-public class Bishop extends Figure {
+public class Bishop extends Figure{
 
 
     //constructors
@@ -42,6 +42,8 @@ public class Bishop extends Figure {
         if (!isBishopMove){
             throw new InvalidMoveException(pieceType, column, row);
         }
+        this.column = column;
+        this.row = row;
         return true;
     }
 

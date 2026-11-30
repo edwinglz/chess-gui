@@ -77,6 +77,8 @@ public class Queen extends Rook{
         if (!isBishopMove){
             throw new InvalidMoveException(pieceType, column, row);
         }
+        this.column = column;
+        this.row = row;
         return true;
     }
     
