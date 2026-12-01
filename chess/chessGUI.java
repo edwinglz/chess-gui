@@ -126,8 +126,8 @@ public class chessGUI {
         });
 
         clearButton.addActionListener(e -> {
-            for(int row = 0; row < 3; row++) {
-                for (int col = 0; col < 3; col++) {
+            for(int row = 0; row < 8; row++) {
+                for (int col = 0; col < 8; col++) {
                     boardCellArray[row][col].removeAll();
                     boardCellArray[row][col].revalidate();
                     boardCellArray[row][col].repaint();
