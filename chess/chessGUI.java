@@ -1,9 +1,13 @@
 package chess; 
 
 import java.awt.*;
+import java.util.HashSet;
+import java.util.Set;
 import javax.swing.*;
 
 public class chessGUI {
+    private static final Set<PieceType> usedPieces = new HashSet<>();
+    private static Figure activePiece = null;
     public static void main(String[] args) {
         // Executes runnable on AWT dispatch thread
         SwingUtilities.invokeLater(() -> createAndShowGUI());

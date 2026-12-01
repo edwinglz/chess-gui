@@ -47,6 +47,8 @@ public class Knight extends Figure{
         //validation
         if((Math.abs(currentCol - column.ordinal()) == 1 && Math.abs(this.row - row) == 2) || (Math.abs(this.row - row) == 1 && Math.abs(currentCol -
         column.ordinal()) == 2)){
+            this.column = column;
+            this.row = row;
             return true;
         }
         throw new InvalidMoveException(pieceType, column, row);

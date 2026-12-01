@@ -62,6 +62,8 @@ public class Rook extends Figure{
         if ((sameCol && sameRow) || (!sameCol && !sameRow)) {
             throw new InvalidMoveException(pieceType, column, row);
         }
+        this.column = column;
+        this.row = row;
         return true;
     }
 }
