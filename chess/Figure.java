@@ -1,7 +1,7 @@
 package chess;
-/** Abstract class Figure implements interface IntFigure and serves as the blueprint for each piece excluding the Bishop
+/** Abstract class Figure implements interface IntFigure and serves as the blueprint for each piece
  * @author Edwin Gonzalez, Osmar Leon
- * @version 4.0
+ * @version 4.01
  * @since 10-19-26
  */
 public abstract class Figure implements IntFigure {
