@@ -23,14 +23,23 @@ public class chessGUI {
         frame.setSize(800, 800);
 
         // ===== Board panel =====
-        JPanel boardContainerPanel = new JPanel(new GridLayout(8, 8)); // Panel contains 8 x 8 grid.
+        JPanel boardContainerPanel = new JPanel(new GridLayout(9, 9));
 
-        //TILE COLORS FOR ACCURACY 
+        //TILE COLORS FOR ACCURACY
         Color lightSquare = new Color(240, 217, 181); // beige
         Color darkSquare  = new Color(181, 136, 99);  // brown
+        Font labelFont    = new Font("SansSerif", Font.BOLD, 16);
+
         // Build the 64 cells (each cell is a panel -> panels within panels)
         JPanel[][] boardCellArray = new JPanel[8][8]; // references to each board cell for later GUI updates
+        String[] colLabels = {"a", "b", "c", "d", "e", "f", "g", "h"};
+
         for (int row = 0; row < 8; row++) {
+            // Left row labels: top row is "8", bottom row is "1"
+            JLabel rowLabel = new JLabel(String.valueOf(8 - row), SwingConstants.CENTER);
+            rowLabel.setFont(labelFont);
+            boardContainerPanel.add(rowLabel);
+
             for (int col = 0; col < 8; col++) {
                 JPanel boardCell = new JPanel(new GridBagLayout()); // GridBag ensures centering
                 boolean isLight = (row + col) % 2 == 0;
@@ -38,6 +47,14 @@ public class chessGUI {
                 boardCellArray[row][col] = boardCell; // Store reference
                 boardContainerPanel.add(boardCell);
             }
+        }
+
+        // Bottom-left corner spacer, followed by column labels "a" through "h"
+        boardContainerPanel.add(new JLabel(""));
+        for (String colName : colLabels) {
+            JLabel colLabel = new JLabel(colName, SwingConstants.CENTER);
+            colLabel.setFont(labelFont);
+            boardContainerPanel.add(colLabel);
         }
         frame.add(boardContainerPanel, BorderLayout.CENTER);
 
@@ -218,6 +235,12 @@ public class chessGUI {
                 case 0:
                     return;
                 case 1:
+                    activePiece = null;
+                    boardCellArray[row][col].removeAll();
+                    boardCellArray[row][col].revalidate();
+                    boardCellArray[row][col].repaint();                    
+                    usedPieces.remove(selectedPiece);
+                default: //in case of pressing escape or closing dialog, treat as "Undo"
                     activePiece = null;
                     boardCellArray[row][col].removeAll();
                     boardCellArray[row][col].revalidate();
